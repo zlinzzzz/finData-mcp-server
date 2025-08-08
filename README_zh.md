@@ -93,7 +93,7 @@ https://github.com/user-attachments/assets/1a6d02af-22a3-44a0-ada7-a771a1c4818d
 然后启动MCP Server：
   
 ```bash
-uv run server.py --transport sse   
+uv run python src/findata/server.py --transport sse   
 ```
 
 - 可选参数

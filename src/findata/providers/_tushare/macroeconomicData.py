@@ -3,6 +3,7 @@ import pandas as pd
 from typing import Optional
 from utils.date_processor import standardize_date
 from utils.auth import login
+from utils.pandas_config import set_pandas_display_options
 
 
 # LPR
@@ -48,7 +49,11 @@ async def shibor_lpr(
         
             
         df = tsObj.shibor_lpr(start_date=start_date, end_date=end_date, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取LPR贷款基础利率失败！\n {str(e)}") from e
@@ -99,7 +104,11 @@ async def cn_gdp(
             fields = list(set(fields))
             
         df = tsObj.cn_gdp(q=q, start_q=start_q, end_q=end_q, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取GDP数据失败！\n {str(e)}") from e
@@ -151,7 +160,11 @@ async def cn_cpi(
             fields = list(set(fields))
             
         df = tsObj.cn_cpi(m=m, start_m=start_m, end_m=end_m, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取CPI数据失败！\n {str(e)}") from e
@@ -224,7 +237,11 @@ async def cn_ppi(
             fields = list(set(fields))
             
         df = tsObj.cn_ppi(m=m, start_m=start_m, end_m=end_m, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取PPI数据失败！\n {str(e)}") from e
@@ -274,7 +291,11 @@ async def cn_m(
             fields = list(set(fields))
             
         df = tsObj.cn_m(m=m, start_m=start_m, end_m=end_m, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取货币供应量数据失败！\n {str(e)}") from e
@@ -318,7 +339,11 @@ async def sf_month(
             fields = list(set(fields))
             
         df = tsObj.sf_month(m=m, start_m=start_m, end_m=end_m, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取社融数据数据失败！\n {str(e)}") from e
@@ -418,7 +443,11 @@ async def cn_pmi(
             fields = list(set(fields))
             
         df = tsObj.cn_pmi(m=m, start_m=start_m, end_m=end_m, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     except Exception as e:
         raise Exception(f"获取PMI数据失败！\n {str(e)}") from e

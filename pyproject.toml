@@ -9,3 +9,6 @@ dependencies = [
     "pandas>=2.2.3",
     "tushare>=1.4.21",
 ]
+
+[project.scripts]
+server = "findata.server:run"

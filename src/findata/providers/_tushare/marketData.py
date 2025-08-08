@@ -3,6 +3,7 @@ import pandas as pd
 from typing import Optional
 from utils.date_processor import standardize_date
 from utils.auth import login
+from utils.pandas_config import set_pandas_display_options
 
 
 async def daily(
@@ -68,6 +69,11 @@ async def daily(
         
             
         df = tsObj.daily(ts_code=ts_code, trade_date=trade_date, start_date=start_date, end_date=end_date, fields=fields)
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
         # return df.to_json()
     except Exception as e:

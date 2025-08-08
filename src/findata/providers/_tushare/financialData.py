@@ -3,6 +3,7 @@ import pandas as pd
 from typing import Optional
 from utils.date_processor import standardize_date
 from utils.auth import login
+from utils.pandas_config import set_pandas_display_options
 
 
 # 利润表
@@ -160,7 +161,11 @@ async def income(
             fields = list(set(fields))
             
         df = tsObj.income(ts_code=ts_code, ann_date=ann_date, f_ann_date=f_ann_date, start_date=start_date, end_date=end_date, period=period, report_type=report_type, comp_type=comp_type, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     
     except Exception as e:
@@ -382,7 +387,11 @@ async def balancesheet(
             fields = list(set(fields))
             
         df = tsObj.balancesheet(ts_code=ts_code, ann_date=ann_date, start_date=start_date, end_date=end_date, period=period, report_type=report_type, comp_type=comp_type, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     
     except Exception as e:
@@ -551,7 +560,11 @@ async def cashflow(
             fields = list(set(fields))
             
         df = tsObj.cashflow(ts_code=ts_code, ann_date=ann_date, f_ann_date=f_ann_date, start_date=start_date, end_date=end_date, period=period, report_type=report_type, comp_type=comp_type, is_calc=is_calc, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     
     except Exception as e:

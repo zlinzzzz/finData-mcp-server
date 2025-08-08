@@ -18,12 +18,15 @@ def run(args):
         logger.info("Init finData MCP Server")
 
         # 获取数据供应商
-        data_provider = os.getenv("PROVIDER").lower()
-        logger.debug("data provider: " + data_provider)
-
+        data_provider = os.getenv("PROVIDER")
+        
         if not data_provider:
-            logger.error("请设置环境变量 PROVIDER 来指定数据供应商")
-            raise ValueError("请设置环境变量 PROVIDER 来指定数据供应商")
+            logger.warning("环境变量 PROVIDER 未设置，使用默认值 'tushare'")
+            data_provider = "tushare"
+        else:
+            data_provider = data_provider.lower()
+            
+        logger.debug("data provider: " + data_provider)
 
         module = importlib.import_module("providers._"+data_provider)
 
