@@ -5,6 +5,7 @@ from utils.date_processor import standardize_date
 from .common import get_trade_dates
 from utils.auth import login
 from utils.findata_log import setup_logger
+from utils.pandas_config import set_pandas_display_options
 
 logger = setup_logger()
 
@@ -62,7 +63,11 @@ async def stock_basic(
         #TODO 股票代码 标准化
             
         df = tsObj.stock_basic(ts_code=ts_code, name=name, market=market, list_status=list_status, exchange=exchange, is_hs=is_hs, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     
     except Exception as e:
@@ -117,7 +122,11 @@ async def stock_company(
         #TODO 股票代码 标准化
             
         df = tsObj.stock_company(ts_code=ts_code, exchange=exchange, fields=fields)
-        # return df.to_json()
+        
+        # 设置pandas显示选项，确保完整显示
+        set_pandas_display_options()
+        
+        # 返回完整的DataFrame，不会被折叠
         return df
     
     except Exception as e:

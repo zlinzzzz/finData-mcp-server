@@ -93,7 +93,7 @@ Set the environment variables `DATA_API_TOKEN` and `PROVIDER` on the server host
 Then, start the MCP Server:
 
 ```bash
-uv run server.py --transport sse   
+uv run python src/findata/server.py --transport sse
 ```
 
 - Optional Arguments:
