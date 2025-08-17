@@ -11,6 +11,8 @@
 [![Python Versions](https://img.shields.io/badge/python-3.11-blue)]()
 [![Tushare](https://img.shields.io/badge/Tushare-purple)]()
 
+[![Trust Score](https://archestra.ai/mcp-catalog/api/badge/quality/zlinzzzz/finData-mcp-server)](https://archestra.ai/mcp-catalog/zlinzzzz__findata-mcp-server)
+
 </div>
 
 <div class="toc" align="center">
