@@ -163,3 +163,8 @@ Set the `PROVIDER` environment variable to specify your provider:
 This project is open-sourced by [DataCanvas](https://datacanvas.com/)
 
 
+
+## Hosted deployment
+
+A hosted deployment is available on [Fronteir AI](https://fronteir.ai/mcp/zlinzzzz-findata-mcp-server).
+
